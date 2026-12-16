@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "audit:layout": "node e2e/layout-audit.mjs",
     "preview": "vite preview",
     "analyze:bundle": "node scripts/analyze-bundle.mjs",
     "api:types": "npx --yes openapi-typescript@7.13.0 http://localhost:8000/api/schema/ -o src/api/schema.d.ts"

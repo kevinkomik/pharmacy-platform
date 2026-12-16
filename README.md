@@ -137,12 +137,15 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod exec web python m
 ```
 docker compose exec web python manage.py test --settings=config.settings.test
 cd frontend && npm run typecheck && npm run lint && npm test
-cd frontend && E2E_BASE_URL=https://localhost npm run e2e
+cd frontend && E2E_BASE_URL=http://localhost:5173 npm run e2e
+cd frontend && E2E_BASE_URL=http://localhost:5173 npm run audit:layout
 ```
 
 Бэкенд: 42 теста API — права (аноним, покупатель, персонал, чужой объект), фильтры и поиск, корзина и правило о двух упаковках, оформление заказа с откатом при нехватке остатка, подмена цены клиентом игнорируется, недопустимые переходы статуса, отчёты и CSV.
 
-Фронтенд: тесты Vitest + Testing Library + MSW и сценарии Playwright.
+Фронтенд: 81 тест в 15 файлах (Vitest + Testing Library + MSW) и 4 сценария Playwright.
+
+`npm run audit:layout` — отдельная проверка адаптивности: открывает десять страниц в Chromium на ширине 360 px и ищет горизонтальное переполнение, обрезанный текст, слишком мелкие цели нажатия, битые картинки и сетку в несколько колонок. Текущий результат — замечаний нет; ссылки внутри предложений («Корзина пуста. В каталог») из проверки размера исключены намеренно.
 
 ## Структура
 

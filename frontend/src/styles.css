@@ -33,7 +33,11 @@ a {
   background: #1a7f37;
 }
 
+/* Ссылки шапки — цели нажатия: без этого на телефоне они высотой в одну строку (19 px) */
 .header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: white;
   text-decoration: none;
 }
@@ -92,10 +96,32 @@ a {
     font-size: 18px;
   }
 
+  /* Меню рабочего места занимает всю строку: иначе шесть пунктов не помещаются */
   .nav {
-    gap: 10px;
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 4px 12px;
     font-size: 14px;
   }
+}
+
+/* Ссылки и кнопки в списках и таблицах: на телефоне цели нажатия крупнее */
+.categories a,
+.table a,
+table button,
+th button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+/* Ссылка отдельным блоком, а не внутри предложения: делаем её полноценной целью нажатия */
+.details a,
+main > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .categories,
@@ -293,9 +319,20 @@ button:disabled {
 .nav {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 16px;
   margin-left: auto;
   color: white;
+}
+
+/* Флажки фильтров: сам квадратик мелкий, но нажимается вся подпись вокруг него */
+.filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  cursor: pointer;
 }
 
 .nav a.active {
