@@ -61,4 +61,3 @@ volumes:
   # Том от прошлых работ: переиспользуем, чтобы не терять данные
   pgdata:
     name: corporate-is-lab1_pgdata
-    external: true
